@@ -93,6 +93,7 @@ func getPlaylistIDs(ctx context.Context, client *spotify.Client, user *spotify.P
 
 func shufflePlaylist(client *spotify.Client, playlistID spotify.ID) {
 	// Get the first 100 tracks in the playlist
+	//nolint:staticcheck // GetPlaylistItems returns a different item shape; keep the current behavior
 	tracks, err := client.GetPlaylistTracks(context.Background(), playlistID)
 	if err != nil {
 		log.Fatalf("error retrieve playlist tracks: %v", err)
@@ -132,6 +133,6 @@ func completeAuth(w http.ResponseWriter, r *http.Request) {
 
 	// use the token to get an authenticated client
 	client := spotify.New(auth.Client(r.Context(), tok))
-	fmt.Fprintf(w, "Login Completed!")
+	_, _ = fmt.Fprintf(w, "Login Completed!")
 	ch <- client
 }
